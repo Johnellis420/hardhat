@@ -12,6 +12,7 @@ Hardhat gives Claude the working knowledge of a general contractor's project tea
 |-------|--------------|
 | `start-here` | Sets your role and company standards (markups, rates, tools, templates) in a profile every skill reads |
 | `estimate` | Scope inventory by CSI division, cost build-up, general conditions, sub bid leveling, and the proposal letter |
+| `site-walk` | Walk prep sheets and checklists (pre-bid, existing conditions, progress, owner, safety, QA/QC), then a finished report with captioned photos, measurements, risks, and action items |
 | `constructability-review` | Cross-discipline plan and spec review: conflicts, missing info, buildability, sequencing, code red flags, and VE ideas, ranked by severity with RFI drafts |
 | `rfi` | Writes RFIs that get answered fast, screens sub RFIs, catches scope changes hidden in responses, and keeps the RFI log |
 | `change-order` | Notice letters, pricing with correct markups, sub CO review, T&M tickets, and the CO log |

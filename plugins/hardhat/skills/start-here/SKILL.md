@@ -27,6 +27,7 @@ Every Hardhat skill works better with a company profile. This skill creates and 
    - Money standards: OH&P on base bid, change-order markup on self-performed and on sub work, bond %, insurance %, contingency, retainage withheld from subs and by owners
    - Self-perform labor rates (burdened), if any
    - Existing templates/logs they must keep using
+   - Report branding: company colors (hex if known) and the logo file location
 
 4. **Write `hardhat-profile.md`** to the working folder (or the user's chosen project folder) using the template below. Record only what the user said. Leave anything unknown as `not set`.
 
@@ -74,6 +75,10 @@ Updated: YYYY-MM-DD
 - Contingency: 
 - Retainage (owner holds / we hold on subs): 
 - Burdened labor rates: 
+
+## Branding
+- Colors: 
+- Logo file: 
 
 ## Company templates and logs (use these first)
 - RFI log: 

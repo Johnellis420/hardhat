@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Construction plugins for Claude",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "hardhat",
       "source": "./plugins/hardhat",
-      "description": "Construction office-in-a-box: estimates, constructability reviews, RFIs, change orders, submittals, pay apps, minutes, dailies, lookaheads, scopes, closeout, small-business back office, and coaching. Adapts to solo operators, veterans, and team members.",
-      "version": "0.2.0",
+      "description": "Construction office-in-a-box: estimates, site walk reports, constructability reviews, RFIs, change orders, submittals, pay apps, minutes, dailies, lookaheads, scopes, closeout, small-business back office, and coaching. Adapts to solo operators, veterans, and team members.",
+      "version": "0.3.0",
       "category": "productivity",
       "keywords": [
         "construction",
