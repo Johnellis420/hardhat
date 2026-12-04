@@ -200,7 +200,7 @@ def write_xml(acts, cal, out, title, workweek):
              "<CalendarUID>1</CalendarUID><DefaultStartTime>08:00:00</DefaultStartTime>",
              "<DefaultFinishTime>17:00:00</DefaultFinishTime><MinutesPerDay>480</MinutesPerDay>",
              f"<MinutesPerWeek>{480 * workweek}</MinutesPerWeek><DaysPerMonth>20</DaysPerMonth>",
-             "<DurationFormat>7</DurationFormat><NewTasksAreManual>0</NewTasksAreManual>",
+             "<DurationFormat>7</DurationFormat>",
              "<Calendars><Calendar><UID>1</UID><Name>Hardhat Project Calendar</Name>",
              "<IsBaseCalendar>1</IsBaseCalendar><WeekDays>"]
     # MS Project DayType: 1=Sunday ... 7=Saturday. Python weekday: 0=Monday ... 6=Sunday.
@@ -232,7 +232,7 @@ def write_xml(acts, cal, out, title, workweek):
         uid += 1
         row += 1
         task_xml.append(f"<Task><UID>{uid}</UID><ID>{row}</ID><Name>{escape(ph)}</Name>"
-                        "<OutlineLevel>1</OutlineLevel><Summary>1</Summary><Manual>0</Manual></Task>")
+                        "<OutlineLevel>1</OutlineLevel><Summary>1</Summary></Task>")
         for a in (x for x in acts if x["phase"] == ph):
             uid += 1
             row += 1
@@ -241,11 +241,12 @@ def write_xml(acts, cal, out, title, workweek):
                                          f"Trade: {a['trade']}" if a["trade"] else "",
                                          f"Area: {a['area']}" if a["area"] else "",
                                          f"Crew: {a['crew']:g}" if a["crew"] else "", a["notes"]) if x)
+            # Element order follows the MSPDI schema sequence; MS Project rejects out-of-order elements.
             t = [f"<Task><UID>{uid}</UID><ID>{row}</ID><Name>{escape(a['name'])}</Name>",
-                 "<OutlineLevel>2</OutlineLevel><Manual>0</Manual>",
-                 f"<Duration>PT{a['dur'] * 8}H0M0S</Duration><DurationFormat>7</DurationFormat>",
+                 "<OutlineLevel>2</OutlineLevel>",
                  f"<Start>{iso(s, '17:00:00' if milestone_at_end(a) else '08:00:00')}</Start>"
                  f"<Finish>{iso(f, '17:00:00' if a['dur'] or milestone_at_end(a) else '08:00:00')}</Finish>",
+                 f"<Duration>PT{a['dur'] * 8}H0M0S</Duration><DurationFormat>7</DurationFormat>",
                  f"<Milestone>{1 if a['dur'] == 0 else 0}</Milestone>",
                  "<ConstraintType>0</ConstraintType>",
                  f"<Notes>{escape(note)}</Notes>"]
