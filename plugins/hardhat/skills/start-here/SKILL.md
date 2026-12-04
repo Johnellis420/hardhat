@@ -27,6 +27,7 @@ Every Hardhat skill works better with a company profile. This skill creates and 
    - Contract forms (AIA A101/A201, ConsensusDocs, owner paper, their own)
    - Money standards: OH&P on base bid, change-order markup on self-performed and on sub work, bond %, insurance %, contingency, retainage withheld from subs and by owners
    - Self-perform labor rates (burdened), if any
+   - Scheduling basics: normal work week (5 or 6 days), shift hours, company holidays, and any historical production rates the super trusts (`schedule-builder` uses them)
    - What they self-perform vs sub out: by trade or CSI division, mark Self-perform / Sub / Either, with crew size and the job size where self-perform stops working (`sub-roster` uses this)
    - Where their existing sub list lives (spreadsheet, Sage or QuickBooks vendor list, PM platform directory), if they have one
    - Existing templates/logs they must keep using
@@ -67,6 +68,8 @@ Updated: YYYY-MM-DD
 ## Tools
 - Estimating/accounting: 
 - Scheduling: 
+- Work week / hours / holidays: 
+- Production rates (if any): 
 - PM platform / doc storage: 
 - Email/calendar: 
 

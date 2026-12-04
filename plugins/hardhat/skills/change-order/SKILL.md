@@ -23,7 +23,7 @@ Build up labor, material, equipment, subcontract, and general conditions for any
 
 ## 4. Time
 
-State days requested and whether the change affects the critical path. If requesting zero days, write that it is zero days **for this change only**, so time is not waived for cumulative impact. Ask the user about schedule before assuming none.
+State days requested and whether the change affects the critical path. If requesting zero days, write that it is zero days **for this change only**, so time is not waived for cumulative impact. Ask the user about schedule before assuming none. For days that touch the critical path, run a time impact analysis (fragnet) with `schedule-builder` and attach its narrative.
 
 ## 5. Review a sub's change order
 

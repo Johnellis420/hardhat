@@ -32,6 +32,7 @@ Photos: (count, key captions)
 - The daily is a legal record: an incomplete one can hurt a delay or change claim later. Fill every section; write "None" rather than leaving blanks.
 - Delays: record cause and which trades were affected, with hours lost.
 - Any verbal direction from the owner, architect, or inspector that changes work goes in "Directions received" and in "Issues for PM" as a potential change.
+- Record actual starts and finishes and any delay with its cause; `schedule-builder` uses them for weekly updates and time impact analysis.
 - Safety incidents: record facts only and remind the user to follow the company's incident reporting process. Do not draft conclusions about cause.
 - Pull manpower into a running tally per trade so the weekly rollup can compare to planned manpower.
 
