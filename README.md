@@ -4,7 +4,7 @@
 
 A Claude plugin for general contractors and construction teams, whether you are a one-person startup, a 20-year veteran, or a project engineer three weeks into the job.
 
-Hardhat drafts, reviews, and tracks the paperwork that eats a builder's week: estimates, site walk reports, constructability reviews, RFIs, change orders, submittals, pay apps, meeting minutes, daily reports, lookaheads, subcontract scopes, and closeout. It also handles the small-business back office and coaches people growing their careers.
+Hardhat drafts, reviews, and tracks the paperwork that eats a builder's week: estimates, site walk reports, constructability reviews, RFIs, change orders, submittals, pay apps, meeting minutes, daily reports, lookaheads, specialty and regulated work (healthcare, schools, prevailing wage, tanks and hazmat), sub rosters and bid lists, subcontract scopes, and closeout. It also handles the small-business back office and coaches people growing their careers.
 
 See [plugins/hardhat/README.md](plugins/hardhat/README.md) for the full skill list.
 

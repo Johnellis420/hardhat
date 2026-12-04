@@ -5,7 +5,7 @@ description: Writes subcontract scopes of work, scope exhibits, and bid packages
 
 # Subcontract Scopes and Buyout
 
-Read `hardhat-profile.md` for mode, subcontract form, and retainage terms.
+Read `hardhat-profile.md` for mode, subcontract form, and retainage terms. Pull bidders and contacts for bid packages from the `sub-roster` bid list; only Approved subs (or Approved with conditions) get packages unless the user says otherwise. When a sub is awarded, update their roster record (Jobs with us) and flag an expired license or COI before the subcontract is sent.
 
 ## Scope of work structure
 

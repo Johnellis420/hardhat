@@ -13,7 +13,7 @@ Collect what exists: drawings, specs, scope narrative, site walk notes and photo
 
 ## 2. Scope inventory
 
-Walk every CSI MasterFormat division in `references/csi-divisions.md`. For each, mark: **In scope / By owner / By landlord / NIC / Unclear**. Every "Unclear" becomes a question for a pre-bid RFI or a qualification in the proposal. Then run the TI and commercial miss list in `references/markup-and-checks.md`.
+Walk every CSI MasterFormat division in `references/csi-divisions.md`. For each, mark: **In scope / By owner / By landlord / NIC / Unclear**. Every "Unclear" becomes a question for a pre-bid RFI or a qualification in the proposal. For each In-scope division, mark Self-perform or Sub from the profile's Self-perform section (check crew capacity for Either), then run the `sub-roster` coverage check and put every Thin or None trade at the top of the Questions tab with a plan (find bidders, self-perform, or carry a plug marked VERIFY). Then run the TI and commercial miss list in `references/markup-and-checks.md`. If the job touches healthcare, schools, public money or prevailing wage, tanks or fuel, hazardous materials, or any specialty system, run `specialty-work` and carry its cost and schedule items as their own lines.
 
 ## 3. Build the cost
 

@@ -18,20 +18,25 @@ Every Hardhat skill works better with a company profile. This skill creates and 
 
    Read `references/modes.md` and apply the matching mode for the rest of the session.
 
-3. **Capture company standards** in at most two rounds of AskUserQuestion (four questions per round max). Accept free text. Cover:
+3. **Capture company standards** in at most three rounds of AskUserQuestion (four questions per round max). Accept free text. Cover:
    - Company name, what they build (tenant improvement, ground-up commercial, multifamily, residential remodel, specialty trade, public work), and what they do NOT take
    - State(s) and cities they work in (drives licensing, tax, lien law, prevailing wage)
+   - Regulated or specialty work they do or want to do (healthcare and HCAI/OSHPD, schools and DSA, public works and prevailing wage, tanks and fuel systems, hazardous materials) so `specialty-work` knows what to check
    - Typical project size, duration, and how many run at once
    - Tools: estimating/accounting (Sage, QuickBooks, Foundation, Procore, Buildertrend), scheduling (MS Project, P6, spreadsheet), document storage, email
    - Contract forms (AIA A101/A201, ConsensusDocs, owner paper, their own)
    - Money standards: OH&P on base bid, change-order markup on self-performed and on sub work, bond %, insurance %, contingency, retainage withheld from subs and by owners
    - Self-perform labor rates (burdened), if any
+   - What they self-perform vs sub out: by trade or CSI division, mark Self-perform / Sub / Either, with crew size and the job size where self-perform stops working (`sub-roster` uses this)
+   - Where their existing sub list lives (spreadsheet, Sage or QuickBooks vendor list, PM platform directory), if they have one
    - Existing templates/logs they must keep using
    - Report branding: company colors (hex if known) and the logo file location
 
 4. **Write `hardhat-profile.md`** to the working folder (or the user's chosen project folder) using the template below. Record only what the user said. Leave anything unknown as `not set`.
 
-5. **Suggest a first move** from the table in `references/modes.md` (three skills that fit their role), in one short paragraph.
+5. **Offer the sub roster.** If they named an existing sub list, offer to import it with `sub-roster` now. If they have none, mention that `sub-roster` can start one.
+
+6. **Suggest a first move** from the table in `references/modes.md` (three skills that fit their role), in one short paragraph.
 
 ## Rules
 
@@ -52,6 +57,7 @@ Updated: YYYY-MM-DD
 - Builds: 
 - Does not take: 
 - Markets (state/cities):
+- Regulated / specialty work: 
 
 ## Typical work
 - Project size: 
@@ -76,6 +82,11 @@ Updated: YYYY-MM-DD
 - Retainage (owner holds / we hold on subs): 
 - Burdened labor rates: 
 
+## Self-perform
+| Trade / division | Self-perform, Sub, or Either | Crew size | Limit or deciding factor |
+|------------------|------------------------------|-----------|--------------------------|
+|  |  |  |  |
+
 ## Branding
 - Colors: 
 - Logo file: 
@@ -85,6 +96,7 @@ Updated: YYYY-MM-DD
 - CO log: 
 - Submittal log: 
 - Minutes format: 
+- Sub list / roster: 
 - Other: 
 
 ## Notes
