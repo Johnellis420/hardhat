@@ -36,6 +36,6 @@ The user works inside a process someone else owns and wants to do it well and gr
 
 | Mode | Suggest first |
 |------|---------------|
-| Solo | `solo-gc` (pricing and cash flow), `estimate`, `change-order` |
-| Veteran | `pay-app` review, `rfi` batch review, `meeting-minutes` |
+| Solo | `solo-gc` (pricing and cash flow), `estimate`, `sub-roster` |
+| Veteran | `pay-app` review, `rfi` batch review, `sub-roster` coverage check |
 | Team | `jobsite-coach`, `submittal-log`, `daily-report` |

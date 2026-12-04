@@ -13,7 +13,8 @@ Read `hardhat-profile.md` for mode and the company's submittal log location/form
 2. One row per required item: product data, shop drawings, samples, mockups, calcs, certifications, LEED/sustainability, and closeout items (O&M, warranties, attic stock).
 3. Assign the responsible sub from the buyout (ask if unknown).
 4. Compute dates working backward: **need on site** (from the schedule) minus **fabrication/lead time** minus **design review time** (from Division 01; ask if not stated) minus **GC review time** = **submit-by date**.
-5. Mark long-lead items (switchgear, RTUs, storefront, elevators, specialty doors and hardware, fixtures) for early release.
+5. If `specialty-work` flagged regimes, add their items: agency-reviewed deferred submittals (fire sprinkler, fire alarm), inspector-of-record and TIO items, preapproved or certified equipment, and agency closeout documents.
+6. Mark long-lead items (switchgear, RTUs, storefront, elevators, specialty doors and hardware, fixtures) for early release.
 
 Log columns: Submittal #, Spec section, Description, Type, Sub, Submit-by, Date received from sub, Date sent to A/E, Date returned, Action (Approved / Approved as noted / Revise and resubmit / Rejected / For record), Ball in court, Lead time, Need on site, Release date, Notes.
 

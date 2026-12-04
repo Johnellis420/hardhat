@@ -17,7 +17,7 @@ Read `hardhat-profile.md` for mode. Read `references/closeout-docs.md` for the f
 
 ## Closeout document tracker
 
-Build from the spec (Division 01 closeout section and each section's closeout submittals) plus `references/closeout-docs.md`. Track per item: required by spec section, responsible sub, received, reviewed, sent to owner.
+Build from the spec (Division 01 closeout section and each section's closeout submittals) plus `references/closeout-docs.md`. Add agency closeout items from `specialty-work` (for example HCAI or DSA verified reports and certification, licensing surveys, UST closure notices and site assessment reports, acceptance tests, prevailing wage affidavits). Track per item: required by spec section, responsible sub, received, reviewed, sent to owner.
 
 ## Final payment and retainage
 
@@ -25,7 +25,7 @@ Prerequisites typically include: punch complete, closeout documents delivered, f
 
 ## Lessons learned
 
-Short review: estimate vs final cost by division, change order total and causes, schedule vs baseline, best and worst subs, what to change next bid. Save to the project folder.
+Short review: estimate vs final cost by division, change order total and causes, schedule vs baseline, best and worst subs, what to change next bid. Save to the project folder. Offer to record each sub's 1-5 rating and a one-line factual note in the `sub-roster`.
 
 ## Mode notes
 
