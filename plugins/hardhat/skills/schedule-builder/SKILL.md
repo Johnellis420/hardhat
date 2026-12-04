@@ -1,6 +1,6 @@
 ---
 name: schedule-builder
-description: Builds and maintains construction master (baseline) schedules the way a superintendent would. Turns scope, drawings, and sub input into a logic-driven CPM schedule with trade sequence, durations, long-lead and permit tracks, inspections, and milestones, then writes a file that opens in Microsoft Project plus a critical path, float, and manpower loading report. Also runs weekly schedule updates, slip reports, recovery schedules, site logistics plans, and time impact analyses for change orders. Use when the user says "build a schedule", "master schedule", "baseline schedule", "how long will this job take", "critical path", "CPM", "MS Project schedule", "update the schedule", "we're behind", "recovery schedule", "manpower loading", "logistics plan", "time impact", or "fragnet".
+description: Builds and maintains construction master (baseline) schedules the way a superintendent would. Reads uploaded drawings and specs, pulls out specialty equipment that needs its own line items, assigns trades and subs, and turns scope and sub input into a logic-driven CPM schedule with trade sequence, durations, long-lead and permit tracks, inspections, and milestones, then writes a file that opens in Microsoft Project plus a critical path, float, and manpower loading report. Also runs weekly schedule updates, slip reports, recovery schedules, site logistics plans, and time impact analyses for change orders. Use when the user says "build a schedule", "schedule from these drawings", "master schedule", "baseline schedule", "how long will this job take", "critical path", "CPM", "MS Project schedule", "update the schedule", "we're behind", "recovery schedule", "manpower loading", "logistics plan", "time impact", or "fragnet".
 ---
 
 # Schedule Builder (Superintendent's Schedule)
@@ -19,7 +19,7 @@ The master schedule is the field's plan, not the office's guess. Build it with t
 
 ## 1. Gather inputs (ask only what's missing)
 
-1. Scope: drawings, scope sheet, estimate (`estimate` scope inventory), or a description. Square footage, floors, areas or suites, occupied or vacant building.
+1. Scope: drawings and specs (preferred), scope sheet, estimate (`estimate` scope inventory), or a description. **When drawings or specs are uploaded, follow `references/drawings-to-schedule.md` first**: read the set in order, build the specialty equipment register, list RFI candidates, then build the schedule from what the documents actually show. Square footage, floors, areas or suites, occupied or vacant building.
 2. Contract dates: NTP, substantial completion, owner move-in, liquidated damages, interim milestones.
 3. Permit status and the jurisdiction's inspection process.
 4. Long-lead items and quoted lead times (from `submittal-log` or subs).
@@ -35,9 +35,11 @@ The master schedule is the field's plan, not the office's guess. Build it with t
 2. Break work by area when the job is large enough to flow trades through zones (playbook "Area flow"). Use the `area` column.
 3. Add the tracks that sink schedules: submittals and approvals, fabrication and delivery, permits, inspections, utility shutdowns, owner vendor work, commissioning, punch, agency sign-offs.
 4. Set predecessors with the playbook sequence. Use SS (start-to-start) with lag to overlap trades instead of chaining everything finish-to-start.
-5. Fill `crew` for each activity so manpower loading works.
+5. Give every specialty equipment item its own track (submittal, review, fabrication and delivery, rough-in, set, connections, start-up and testing), linked into the main sequence. See `references/drawings-to-schedule.md`.
+6. Fill `trade` for every activity, and `sub` with the company doing it when known (buyout log, self-perform matrix, or the user). Leave `sub` blank rather than guess. The sub shows in MS Project's Resource Names column.
+7. Fill `crew` for each activity so manpower loading works.
 
-CSV columns: `id, phase, name, duration, predecessors, trade, area, crew, notes`. Predecessors use `3`, `3FS+2`, `4SS+1`, `5FF`, `6SF-1`, separated by `;`. Duration is working days; 0 is a milestone.
+CSV columns: `id, phase, name, duration, predecessors, trade, sub, area, crew, notes`. Predecessors use `3`, `3FS+2`, `4SS+1`, `5FF`, `6SF-1`, separated by `;`. Duration is working days; 0 is a milestone.
 
 ## 3. Calculate
 
@@ -49,7 +51,7 @@ python3 scripts/cpm_schedule.py activities.csv --start YYYY-MM-DD --out <job>-sc
 ```
 
 It writes:
-- `<job>-schedule.xml`: Microsoft Project XML. In MS Project use **File > Open** and pick the .xml (choose "As a new project"). Summary tasks by phase, durations, links, lags, the work calendar, and holidays come in. Trade, area, and crew are in each task's Notes.
+- `<job>-schedule.xml`: Microsoft Project XML. In MS Project use **File > Open**, set the file type to XML Format, pick the .xml, and choose "As a new project". Summary tasks by phase, durations, links, lags, the work calendar, and holidays come in; MS Project calculates the dates. Subs (or trades) appear in Resource Names as cost resources, so they don't change durations or flag overallocation. Trade, sub, area, and crew are also in each task's Notes. Never send the CSV reports to MS Project's import wizard; they are reports.
 - `<job>-schedule_cpm.csv`: early and late dates, total float, critical flag.
 - `<job>-schedule_manpower.csv`: average workers per day, by trade, by week.
 
@@ -61,6 +63,7 @@ Check the result against the playbook "Schedule sanity checks": the critical pat
 
 ## 5. Deliverables
 
+- From a drawing review: the specialty equipment register (sorted by lead time) and RFI candidates (`rfi`).
 - The MS Project XML and a Gantt workbook (xlsx skill if available): bars by week, critical activities in red, milestones as diamonds, float column.
 - **Schedule narrative** (one page): basis of schedule (calendar, hours, assumptions), critical path in plain words, key milestones, long leads, risks, VERIFY list, and what the owner must provide by when.
 - **Manpower loading chart** by trade and week, with the peak week called out.

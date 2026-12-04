@@ -13,7 +13,9 @@ Input CSV columns (header row required; extra columns are ignored):
   name          activity name
   duration      working days; 0 = milestone
   predecessors  optional, separated by ";" e.g.  3;4SS+2;7FF-1  (FS is default, lag in working days)
-  trade         optional, responsible trade or sub
+  trade         optional, trade (Electrical, Drywall, ...)
+  sub           optional, company doing the work; shows in MS Project's Resource Names column
+                (falls back to trade when blank)
   area          optional, floor / zone / suite
   crew          optional, average workers per day on this activity
   notes         optional
@@ -106,7 +108,8 @@ def load(path):
         crew = r.get("crew", "")
         acts.append({
             "id": aid, "name": r["name"], "dur": dur, "phase": r.get("phase", "") or "Activities",
-            "trade": r.get("trade", ""), "area": r.get("area", ""), "notes": r.get("notes", ""),
+            "trade": r.get("trade", ""), "sub": r.get("sub", ""), "area": r.get("area", ""),
+            "notes": r.get("notes", ""),
             "crew": float(crew) if crew else 0.0, "pred_text": r.get("predecessors", ""),
         })
     for a in acts:
@@ -182,6 +185,12 @@ def dates(a, cal):
     return start, finish
 
 
+def resource_name(a):
+    """MS Project resource names can't contain commas or square brackets."""
+    n = a["sub"] or a["trade"]
+    return re.sub(r"[,\[\]]", " ", n).strip()
+
+
 def iso(d, t):
     return f"{d.isoformat()}T{t}"
 
@@ -236,16 +245,16 @@ def write_xml(acts, cal, out, title, workweek):
         for a in (x for x in acts if x["phase"] == ph):
             uid += 1
             row += 1
-            s, f = dates(a, cal)
             note = "; ".join(x for x in (f"Hardhat ID {a['id']}",
                                          f"Trade: {a['trade']}" if a["trade"] else "",
+                                         f"Sub: {a['sub']}" if a["sub"] else "",
                                          f"Area: {a['area']}" if a["area"] else "",
                                          f"Crew: {a['crew']:g}" if a["crew"] else "", a["notes"]) if x)
             # Element order follows the MSPDI schema sequence; MS Project rejects out-of-order elements.
+            # No Start/Finish: MS Project calculates dates from duration, links, and its calendar, so
+            # holiday handling can't change durations on import.
             t = [f"<Task><UID>{uid}</UID><ID>{row}</ID><Name>{escape(a['name'])}</Name>",
                  "<OutlineLevel>2</OutlineLevel>",
-                 f"<Start>{iso(s, '17:00:00' if milestone_at_end(a) else '08:00:00')}</Start>"
-                 f"<Finish>{iso(f, '17:00:00' if a['dur'] or milestone_at_end(a) else '08:00:00')}</Finish>",
                  f"<Duration>PT{a['dur'] * 8}H0M0S</Duration><DurationFormat>7</DurationFormat>",
                  f"<Milestone>{1 if a['dur'] == 0 else 0}</Milestone>",
                  "<ConstraintType>0</ConstraintType>",
@@ -257,7 +266,29 @@ def write_xml(acts, cal, out, title, workweek):
             t.append("</Task>")
             task_xml.append("".join(t))
     lines += task_xml
-    lines.append("</Tasks></Project>")
+    lines.append("</Tasks>")
+    # Each sub (or trade) becomes a cost resource: it shows in Resource Names without changing
+    # durations or creating overallocations. MSPDI resource Type 2 = cost.
+    names = []
+    for a in acts:
+        n = resource_name(a)
+        if n and n not in names:
+            names.append(n)
+    if names:
+        res_uid = {n: i + 1 for i, n in enumerate(names)}
+        lines.append("<Resources>")
+        for n, i in res_uid.items():
+            lines.append(f"<Resource><UID>{i}</UID><ID>{i}</ID><Name>{escape(n)}</Name><Type>2</Type></Resource>")
+        lines.append("</Resources><Assignments>")
+        k = 0
+        for a in acts:
+            n = resource_name(a)
+            if n:
+                k += 1
+                lines.append(f"<Assignment><UID>{k}</UID><TaskUID>{act_uid[a['id']]}</TaskUID>"
+                             f"<ResourceUID>{res_uid[n]}</ResourceUID></Assignment>")
+        lines.append("</Assignments>")
+    lines.append("</Project>")
     with open(f"{out}.xml", "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
 
@@ -265,7 +296,7 @@ def write_xml(acts, cal, out, title, workweek):
 def write_csv(acts, cal, out):
     with open(f"{out}_cpm.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["id", "phase", "name", "trade", "area", "duration_days", "predecessors",
+        w.writerow(["id", "phase", "name", "trade", "sub", "area", "duration_days", "predecessors",
                     "early_start", "early_finish", "late_start", "late_finish", "total_float_days", "critical"])
         for a in acts:
             s, f = dates(a, cal)
@@ -273,7 +304,7 @@ def write_csv(acts, cal, out):
                 ls = lf = cal.day(a["ls"] - 1) if a["ls"] > 0 else cal.day(0)
             else:
                 ls, lf = cal.day(a["ls"]), cal.day(a["lf"] - 1)
-            w.writerow([a["id"], a["phase"], a["name"], a["trade"], a["area"], a["dur"], a["pred_text"],
+            w.writerow([a["id"], a["phase"], a["name"], a["trade"], a["sub"], a["area"], a["dur"], a["pred_text"],
                         s, f, ls, lf, a["tf"], "YES" if a["critical"] else ""])
 
 
