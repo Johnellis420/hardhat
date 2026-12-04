@@ -1,7 +1,7 @@
 {
   "name": "hardhat",
-  "version": "0.1.0",
-  "description": "Construction office-in-a-box for general contractors: estimates, RFIs, change orders, submittals, pay apps, meeting minutes, daily reports, lookaheads, subcontract scopes, closeout, small-business back office, and on-the-job coaching. Adapts to solo operators, veteran PMs, and team members.",
+  "version": "0.2.0",
+  "description": "Construction office-in-a-box for general contractors: estimates, constructability reviews, RFIs, change orders, submittals, pay apps, meeting minutes, daily reports, lookaheads, subcontract scopes, closeout, small-business back office, and on-the-job coaching. Adapts to solo operators, veteran PMs, and team members.",
   "author": {
     "name": "John Ellis",
     "url": "https://github.com/johnellis420"
@@ -16,7 +16,8 @@
     "pay-application",
     "submittals",
     "estimating",
-    "tenant-improvement"
+    "tenant-improvement",
+    "constructability"
   ],
   "homepage": "https://github.com/johnellis420/hardhat",
   "repository": "https://github.com/johnellis420/hardhat"
