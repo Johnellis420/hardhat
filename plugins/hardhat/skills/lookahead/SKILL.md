@@ -5,7 +5,7 @@ description: Builds two- to three-week lookahead schedules and short-interval pl
 
 # Lookahead Schedule
 
-Read `hardhat-profile.md` for mode and scheduling tool. The master schedule stays the source of truth; the lookahead never replaces it.
+Read `hardhat-profile.md` for mode and scheduling tool. The master schedule stays the source of truth; the lookahead never replaces it. If there is no master schedule yet, build one first with `schedule-builder`.
 
 ## Steps
 

@@ -20,6 +20,7 @@ Hardhat gives Claude the working knowledge of a general contractor's project tea
 | `pay-app` | Owner pay apps (G702/G703 style), sub pay app review, retainage, waivers, and overbilling checks |
 | `meeting-minutes` | OAC and sub meeting minutes from rough notes with carried-forward action items |
 | `daily-report` | Field dailies from quick notes, plus weekly rollups |
+| `schedule-builder` | Superintendent-style master schedules: logic-driven CPM from scope and sub input, opens in MS Project, with critical path, float, manpower loading, logistics plan, weekly updates, recovery schedules, and time impact analysis |
 | `lookahead` | 2–3 week lookaheads with constraint checks against RFIs, submittals, and inspections |
 | `specialty-work` | Spots regulated and specialty work (HCAI/OSHPD healthcare, DSA schools, prevailing wage, USTs and fuel systems, asbestos and hazmat, fire protection, labs, cleanrooms, imaging) and lays out what each changes in cost, schedule, inspection, subs, and closeout, using current official sources |
 | `sub-roster` | Self-perform vs sub matrix, the company sub roster, bid lists with a coverage check, finding new subs when a trade is thin, and prequal and COI tracking |
