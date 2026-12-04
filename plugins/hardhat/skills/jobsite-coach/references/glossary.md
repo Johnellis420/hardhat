@@ -1,0 +1,42 @@
+# Construction Glossary (short, practical definitions)
+
+- **Addendum**: change to the bid documents issued before bids are due.
+- **Allowance**: a set amount in the contract for an item not yet fully defined; reconciled later by change order.
+- **Alternate**: a priced option (add or deduct) the owner may accept.
+- **As-builts / record drawings**: drawings marked to show what was actually built.
+- **ASI (Architect's Supplemental Instruction)**: minor clarification from the architect; may or may not change cost.
+- **Back-charge**: cost charged to a sub for work the GC had to do or fix on their behalf.
+- **Ball in court**: who currently owes the next action.
+- **Buyout**: awarding and contracting subs and suppliers after the job is won.
+- **CCD (Construction Change Directive)**: owner's order to proceed with a change before price is agreed.
+- **Certificate of Occupancy (CO/TCO)**: the building department's approval to occupy (temporary or final).
+- **Change order (CO)**: signed agreement changing contract scope, price, and/or time.
+- **COR / PCO**: change order request / potential change order, a pending change being priced or negotiated.
+- **Critical path**: the chain of activities that sets the finish date; delay there delays the job.
+- **Cost-plus / T&M**: contract paid on actual cost plus a fee; T&M pays agreed rates for time and materials.
+- **Daily report**: the field's daily record of weather, manpower, work, and issues.
+- **Float**: how much an activity can slip without delaying the finish.
+- **General conditions**: the GC's time-related job costs (supervision, temp facilities, cleanup).
+- **GMP (Guaranteed Maximum Price)**: cost-plus contract with a price cap.
+- **Lien waiver**: document giving up lien rights for a payment; conditional (on receipt of payment) or unconditional.
+- **Lien / mechanic's lien**: a claim against the property for unpaid construction work; strict state deadlines.
+- **Lookahead**: short-term (2–3 week) detailed schedule.
+- **Means and methods**: how the contractor chooses to do the work; the contractor's responsibility.
+- **NIC**: Not in contract.
+- **OAC meeting**: owner-architect-contractor meeting.
+- **OH&P**: overhead and profit markup.
+- **O&M manual**: operation and maintenance manual for equipment and systems.
+- **Pay application (pay app)**: monthly request for payment based on progress.
+- **Pay-when-paid / pay-if-paid**: clauses tying sub payment to owner payment; enforceability varies by state.
+- **Preliminary notice**: early notice some states require to preserve lien rights.
+- **Prevailing wage**: government-set minimum wages on public work, usually with certified payroll.
+- **Punch list**: list of incomplete or defective items to fix before completion.
+- **Retainage**: percentage withheld from each payment until completion.
+- **RFI (Request for Information)**: formal question to the design team about the documents.
+- **Schedule of values (SOV)**: contract sum broken into line items, used for billing.
+- **Shop drawings**: drawings made by a sub or fabricator showing how they will build an item.
+- **Submittal**: product data, shop drawings, or samples sent for design team review before ordering/installing.
+- **Substantial completion**: point when the owner can use the work for its intended purpose; often starts warranties.
+- **Superintendent (super)**: the GC's field leader running day-to-day work.
+- **TI (Tenant Improvement)**: interior build-out of a space for a tenant.
+- **Work letter**: lease exhibit defining landlord vs tenant improvement responsibilities and building standards.

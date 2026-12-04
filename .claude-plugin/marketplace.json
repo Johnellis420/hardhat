@@ -1,0 +1,25 @@
+{
+  "name": "hardhat-marketplace",
+  "owner": {
+    "name": "John Ellis",
+    "url": "https://github.com/johnellis420"
+  },
+  "metadata": {
+    "description": "Construction plugins for Claude",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "hardhat",
+      "source": "./plugins/hardhat",
+      "description": "Construction office-in-a-box: estimates, RFIs, change orders, submittals, pay apps, minutes, dailies, lookaheads, scopes, closeout, small-business back office, and coaching. Adapts to solo operators, veterans, and team members.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": [
+        "construction",
+        "general-contractor",
+        "project-management"
+      ]
+    }
+  ]
+}
